@@ -1,8 +1,8 @@
 # AgentStatusAgent
 
-Welcome to your new agent gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/huginn_agent_status_agent`. To experiment with that code, run `bin/console` for an interactive prompt.
+Huginn agent that emits one event for each agent that is currently not working.
 
-TODO: Delete this and the text above, and describe your gem
+An agent is not working when its own `working?` method returns false. That matches the Working indicator in the Huginn UI: recent error logs, or an exceeded `expected_update_period_in_days` / `expected_receive_period_in_days`. The check uses ActiveRecord and works on PostgreSQL and MySQL.
 
 ## Installation
 
@@ -22,7 +22,17 @@ And then execute:
 
 ## Usage
 
-TODO: Write usage instructions here
+On each `check`, the agent emits one event per currently non-working agent. Disabled agents and the Agent Status Agent itself are skipped.
+
+Payload keys include `name` and `type`, so a downstream LiquidOutputAgent in Last X events mode can count failures with `events.size` and list `name` / `type`.
+
+Options:
+
+- `changes_only` — when `true`, emit only agents that newly became not working. Leave this `false` for continuous monitoring (Icinga).
+- `debug` — log how many non-working agents were found.
+- `expected_receive_period_in_days` — used only for this agent's own working status.
+
+For Icinga, set `changes_only` to `false`, keep this agent's events for a short window (1–6 hours), and point a LiquidOutputAgent at Last X events with an `event_limit` larger than the expected number of failing agents (or a window such as `30 minutes`).
 
 ## Development
 

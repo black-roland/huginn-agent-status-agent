@@ -8,8 +8,8 @@ Gem::Specification.new do |spec|
   spec.authors       = ["Nicolas Germain"]
   spec.email         = ["ngermain@hihouhou.com"]
 
-  spec.summary       = %q{Write a short summary, because Rubygems requires one.}
-  spec.description   = %q{Write a longer description or delete this line.}
+  spec.summary       = %q{Huginn agent that emits an event for each agent that is not working.}
+  spec.description   = %q{Monitors Huginn agents with each agent's working? method and emits one event per non-working agent. Database-agnostic.}
 
   spec.homepage      = "https://github.com/hihouhou/huginn_agent_status_agent"
 
